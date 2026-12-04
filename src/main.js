@@ -47,10 +47,16 @@ const octx = overlay.getContext('2d');
 let W = 1, H = 1, odpr = 1;
 
 function frameCamera() {
-  // portrait phones: wider lens, tighter crop, tree lifted above the bottom panels
   const portrait = camera.aspect < 0.9;
+  // Match the bottom controls layout on short phone screens.
+  const shortLandscape = W > H && W <= 1100 && H <= 500;
   camera.fov = portrait ? 50 : 38;
   camTarget.y = portrait ? 1.2 : CAM.targetY;
+  if (shortLandscape) {
+    const stackedControls = W < 640;
+    camera.fov = stackedControls ? 52 : 38;
+    camTarget.y = stackedControls ? 0.9 : 1.9;
+  }
   const halfV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   let d = CAM.dist;
   const needHalfWidth = portrait ? 2.4 : 3.0;
