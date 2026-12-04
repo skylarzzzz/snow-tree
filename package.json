@@ -1,0 +1,16 @@
+{
+  "name": "snow-tree",
+  "version": "1.0.0",
+  "description": "雪夜圣诞树：画圈让光粒子长成一棵圣诞树",
+  "scripts": {
+    "start": "python serve.py 5179"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "three": "^0.170.0"
+  }
+}
