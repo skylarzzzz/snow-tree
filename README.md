@@ -1,29 +1,37 @@
-# 雪夜圣诞树
+# 雪夜圣诞树 / Snow Tree
 
-在雪地中画圈，让光粒子沿螺旋长成圣诞树。也可以自动播放、下雪、放礼物和切换树形。
+在雪地里画几个圈，看光粒子沿螺旋长成一棵圣诞树。这是一个用 Three.js 做的浏览器互动作品，可以亲手种树、让雪落下来，也可以让七款预设树形轮流登场。
+
+**[在线试玩 ↗](https://skylarzzzz.github.io/snow-tree/)**
+
+[![雪夜中亮起的光粒子圣诞树](docs/preview/overview.webp)](https://skylarzzzz.github.io/snow-tree/)
+
+| 画圈种树 | 雪花和礼物 |
+| --- | --- |
+| ![画圈时光粒子从下往上长成圣诞树](docs/preview/tree-interaction.gif) | ![雪花飘落，礼物盒落到树下](docs/preview/tree-snow.gif) |
+
+## 玩法
+
+- 选择「自己动手画」，按住鼠标在画面上画圈，触屏上也可以直接画。点画圈卡片可以让树自动长出来。
+- 按住 `S` 或点雪花卡片下雪。轻点画面、按空格键或点礼物卡片，都能让礼物盒落到树下。
+- 用底部色板切换冰蓝螺旋、香槟金、极光等七款树形。点骰子生成随机树形，分享带 `#seed=...` 的网址即可重现这棵树。
+- 点「自动播放」依次展示长树、落雪和礼物，再切换下一棵。顶部按钮可以停止播放、重新种树或进入全屏。
 
 ## 本地运行
 
-安装 Python 3。在解压后的文件夹打开终端，运行下面的命令。
+仓库已附带网页所需的 Three.js 和字体。安装 Python 3 后，在项目目录运行以下命令。
 
 ```sh
 python serve.py
 ```
 
-用支持 WebGL 2 的浏览器访问 <http://127.0.0.1:5179/>。Windows 上也可以运行 `py -3 serve.py`，macOS 和 Linux 上也可以运行 `python3 serve.py`。端口被占用时，可以运行 `python serve.py 5180`，并访问对应端口。
+用支持 WebGL 2 的浏览器[打开本地预览](http://127.0.0.1:5179/)。Windows 也可运行 `py -3 serve.py`，macOS 和 Linux 也可运行 `python3 serve.py`。如果 5179 端口被占用，运行 `python serve.py 5180` 后访问对应端口。
 
-ZIP 已带运行网页所需的 Three.js 和字体。要用 npm 重新安装依赖，可在装有 Node.js 的环境运行 `npm ci`。
+如需重装依赖，可在装有 Node.js 的环境运行 `npm ci`。
 
-## 玩法
+## 源码导览
 
-- 选择「自己动手画」，按住画面画圈。也可以点「画圈」卡片让树自动长出来。
-- 按住 `S` 或点击下雪卡片触发雪花，轻点画面或点击礼物卡片投放礼物。
-- 用底部色板切换树形，骰子生成随机树形。带 `#seed=...` 的链接会重现对应的随机树形。
-- 选择「自动播放」轮流欣赏不同树形，用顶部按钮停止播放、重置或全屏。
-
-## 用 Agent 修改
-
-把解压后的目录作为编程 Agent 的工作区，让它先读本文件，再运行项目。
+树形、雪花和光效由代码实时生成，交互由浏览器中的画圈检测驱动。
 
 | 想改什么 | 从哪里开始 |
 | --- | --- |
@@ -31,11 +39,12 @@ ZIP 已带运行网页所需的 Three.js 和字体。要用 npm 重新安装依�
 | 树形预设、配色 | `src/presets.js` |
 | 光粒子的分布和生长 | `src/tree.js` |
 | 交互和自动播放 | `src/main.js` |
-| 识别鼠标画圈 | `src/circle-detector.js` |
+| 画圈检测 | `src/circle-detector.js` |
+| 雪花、礼物和场景 | `src/snow.js`、`src/gifts.js`、`src/world.js` |
 | 字体、布局和界面样式 | `src/style.css` |
 
-可以这样交代 Agent：
+## 用 Agent 修改
 
-> 先运行雪夜圣诞树，按 README 找到默认树形和祝福语。把默认树改为蓝紫配色，祝福语改成“愿你今年也闪闪发光”，再试一遍画圈、自动播放、下雪、放礼物和切换树形。
+把项目目录作为编程 Agent 的工作区，让它先读本页并运行项目。例如，可以请它把默认树改成蓝紫配色，把祝福语改成「愿你今年也闪闪发光」，再验证画圈、自动播放、下雪、投放礼物和切换树形。
 
-Three.js 与 Cormorant Garamond 字体的授权文件位于 `node_modules` 下各自的目录。
+依赖的授权文件见 [Three.js](node_modules/three/LICENSE) 和 [Cormorant Garamond](node_modules/@fontsource/cormorant-garamond/LICENSE)。
